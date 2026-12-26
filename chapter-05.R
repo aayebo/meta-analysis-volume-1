@@ -1,0 +1,10 @@
+s <- read.csv('chapter-05-studies.csv')
+s$yi <- with(s, log((a/nT)/(c/nC)))
+s$vi <- with(s, 1/a-1/nT+1/c-1/nC)
+s$sei <- sqrt(s$vi)
+w <- 1/s$vi
+mu <- weighted.mean(s$yi,w)
+se <- sqrt(1/sum(w))
+print(s)
+print(exp(c(RR=mu,lower=mu-1.96*se,upper=mu+1.96*se)))
+write.csv(s,'chapter-05-jasp.csv',row.names=FALSE)

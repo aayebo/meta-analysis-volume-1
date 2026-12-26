@@ -1,0 +1,7 @@
+s <- read.csv("chapter-04-studies.csv")
+s$pT <- with(s,a/(a+b))
+s$pC <- with(s,c/(c+d))
+s$RR <- with(s,pT/pC)
+s$OR <- with(s,a*d/(b*c))
+s$RD <- with(s,pT-pC)
+print(s)
